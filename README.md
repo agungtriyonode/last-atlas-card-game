@@ -23,12 +23,14 @@ or hold the greater atlas when the third chart is judged.
 - **Ink:** power costs ink (a 9 costs 3, a 2 costs 1). Winners regain ink,
   new charts bring more. Out of ink, your cheapest legal card plays on credit.
 - **Discoveries:** Golden Passage, Lost Kingdom, Windward Crown, Stormglass
-  Route, Four Corners and Inkwell Deep — chart the suits, claim the bonus.
+  Route, Four Corners and Inkwell Deep — claim territories in suit
+  combinations to earn the bonus. One territory is claimed per trick won,
+  so territories claimed always match tricks won (the pending draft aside).
 - **Favor:** lose a trick by 4 or more and your Favor falls. At zero, the
   court revokes your charter and Veyr wins.
 - **Veyr** wins as cheaply as possible, sheds weak cards, leads from his
   longest suit and drafts toward his nearest discovery — readable, counterable.
-- **Controls:** click a glowing card or press 1–8; click a territory to chart
+- **Controls:** click a glowing card or press 1–8; click a territory to claim
   it; C opens the Combo Codex; Enter begins or retries.
 
 ## Run it

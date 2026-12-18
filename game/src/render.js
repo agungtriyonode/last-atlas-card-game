@@ -26,7 +26,7 @@
     return '<span class="inkpips" title="Ink cost ' + cost + '">' + pips + '</span>';
   }
 
-  // cardHTML(card, opts): a big readable chart-card — value, glyph, suit, ink cost.
+  // cardHTML(card, opts): a big readable card — value, glyph, suit, ink cost.
   function cardHTML(card, opts) {
     opts = opts || {};
     var suit = Atlas.cards.SUIT_BY_ID[card.suit];
@@ -38,10 +38,10 @@
       '<div class="card-top"><span class="card-value">' + card.value + '</span>' + suitGlyph(card.suit, opts.small ? 20 : 26) + '</div>' +
       '<div class="card-mid">' + suitGlyph(card.suit, opts.small ? 34 : 52) + '</div>' +
       '<div class="card-name">' + suit.name.toUpperCase() + '</div>' +
-      '<div class="card-ink">INK ' + inkPips(card.cost) + '</div></div>';
+      '<div class="card-ink">INK <b>' + card.cost + '</b>' + inkPips(card.cost) + '</div></div>';
   }
 
-  // tileHTML(tile, opts): a territory tile charted into an atlas, or offered in a draft.
+  // tileHTML(tile, opts): a territory tile claimed into an atlas, or offered in a draft.
   function tileHTML(tile, opts) {
     opts = opts || {};
     var suit = Atlas.cards.SUIT_BY_ID[tile.suit];
@@ -61,23 +61,23 @@
     return out;
   }
 
-  // atlasPanelHTML(state, who): score, ink, favor, charted tiles, discoveries.
+  // atlasPanelHTML(state, who): score, ink, favor, claimed tiles, discoveries.
   function atlasPanelHTML(state, who) {
     var isYou = who === 'you';
     var tiles = state.atlas[who].map(function (t, i) {
       return tileHTML(t, { fresh: i === state.atlas[who].length - 1 && state.phase !== 'over' });
     }).join('');
-    if (!tiles) tiles = '<div class="atlas-empty">No land charted yet.<br>Win a trick to draft territory.</div>';
+    if (!tiles) tiles = '<div class="atlas-empty">No land claimed yet.<br>Win a trick to claim territory.</div>';
     var found = Atlas.combos.COMBOS.filter(function (c) {
       return state.discoveries[who].indexOf(c.id) !== -1;
     }).map(function (c) { return '<div class="discovery">✦ ' + c.name + ' <b>+' + c.bonus + '</b></div>'; }).join('');
     return '<div class="panel-head ' + (isYou ? 'you' : 'veyr') + '">' +
       '<div class="panel-name">' + (isYou ? 'YOUR ATLAS' : 'VEYR · RIVAL') + '</div>' +
       '<div class="panel-score"><span class="score-num" id="score-' + who + '">' + Atlas.rules.scoreOf(state, who) + '</span>' +
-      '<span class="score-goal">/ ' + Atlas.rules.TARGET_SCORE + ' atlas</span></div></div>' +
+      '<span class="score-goal">/ ' + Atlas.rules.TARGET_SCORE + ' atlas · ' + state.atlas[who].length + ' claimed</span></div></div>' +
       '<div class="vitals"><span class="vital">INK <b>' + state.ink[who] + '</b></span>' +
       '<span class="vital">FAVOR ' + favorHearts(state.favor[who]) + '</span>' +
-      '<span class="vital">TRICKS <b>' + state.tricksWon[who] + '</b></span></div>' +
+      '<span class="vital">TRICKS WON <b>' + state.tricksWon[who] + '</b></span></div>' +
       '<div class="atlas-grid">' + tiles + '</div>' +
       (found ? '<div class="discoveries">' + found + '</div>' : '');
   }
@@ -97,10 +97,10 @@
     html += '</div>';
     if (state.phase === 'draft' && state.draft) {
       if (state.draftFor === 'you') {
-        html += '<div class="draft-box"><div class="draft-title">WIN THE TRICK. CHOOSE THE TERRITORY.</div>' +
+        html += '<div class="draft-box"><div class="draft-title">TRICK WON — CLAIM 1 TERRITORY</div>' +
           '<div class="draft-row">' + state.draft.map(function (t, i) { return tileHTML(t, { offer: true, index: i }); }).join('') + '</div></div>';
       } else {
-        html += '<div class="draft-box"><div class="draft-title">VEYR CHARTS NEW LAND…</div>' +
+        html += '<div class="draft-box"><div class="draft-title">VEYR WON — CLAIMING 1 TERRITORY…</div>' +
           '<div class="draft-row">' + state.draft.map(function (t) { return tileHTML(t, {}); }).join('') + '</div></div>';
       }
     } else if (state.message) {
@@ -115,18 +115,20 @@
     var rows = Atlas.combos.COMBOS.map(function (c) {
       var unlocked = state.discoveries.you.indexOf(c.id) !== -1;
       var needs = Object.keys(c.need).map(function (suit) {
-        return suitGlyph(suit, 18) + '<span>' + Math.min(counts[suit], c.need[suit]) + '/' + c.need[suit] + '</span>';
+        return suitGlyph(suit, 16) + '<span>' + Math.min(counts[suit], c.need[suit]) + '/' + c.need[suit] + '</span>';
       }).join(' ');
       return '<div class="codex-row' + (unlocked ? ' unlocked' : '') + '">' +
         '<div class="codex-name">' + (unlocked ? '✦ ' : '◇ ') + c.name + ' <b>+' + c.bonus + '</b></div>' +
         '<div class="codex-need">' + c.text + '</div><div class="codex-progress">' + needs + '</div></div>';
     }).join('');
-    return '<div class="codex"><div class="codex-title">COMBO CODEX — NAMED DISCOVERIES</div>' + rows +
+    return '<div class="codex"><div class="codex-title">COMBO CODEX — NAMED DISCOVERIES</div>' +
+      '<div class="codex-sub">One territory claimed per trick won. Claim suits to unlock discoveries.</div>' + rows +
       '<button class="btn small-btn" data-action="codex">Close codex (C)</button></div>';
   }
 
   // render(state): paint every region of the table from state.
   function render(state) {
+    document.getElementById('stage').classList.toggle('codex-open', !!state.codexOpen);
     document.getElementById('chart-label').textContent =
       'CHART ' + state.chart + ' OF ' + Atlas.rules.CHARTS + ' · TRICK ' + state.trick + ' OF ' + Atlas.rules.TRICKS_PER_CHART;
     document.getElementById('panel-you').innerHTML = atlasPanelHTML(state, 'you');

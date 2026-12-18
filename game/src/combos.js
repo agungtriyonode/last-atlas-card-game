@@ -1,4 +1,4 @@
-// combos.js — named discoveries: suit combinations charted in an atlas earn bonus points.
+// combos.js — named discoveries: suit combinations claimed in an atlas earn bonus points.
 (function (g) {
   'use strict';
   var Atlas = g.Atlas = g.Atlas || {};
@@ -6,17 +6,17 @@
   // The Combo Codex. Each discovery unlocks once per cartographer.
   var COMBOS = [
     { id: 'golden-passage', name: 'Golden Passage', bonus: 6, need: { beacon: 3 },
-      text: 'Chart 3 Beacon territories' },
+      text: 'Claim 3 Beacon' },
     { id: 'lost-kingdom', name: 'Lost Kingdom', bonus: 6, need: { ruin: 3 },
-      text: 'Chart 3 Ruin territories' },
+      text: 'Claim 3 Ruin' },
     { id: 'windward-crown', name: 'Windward Crown', bonus: 6, need: { gale: 3 },
-      text: 'Chart 3 Gale territories' },
+      text: 'Claim 3 Gale' },
     { id: 'stormglass-route', name: 'Stormglass Route', bonus: 7, need: { current: 2, gale: 2 },
-      text: 'Chart 2 Current + 2 Gale' },
+      text: 'Claim 2 Current + 2 Gale' },
     { id: 'four-corners', name: 'Four Corners', bonus: 8, need: { beacon: 1, current: 1, ruin: 1, gale: 1 },
-      text: 'Chart 1 territory of every suit' },
+      text: 'Claim 1 of every suit' },
     { id: 'inkwell-deep', name: 'Inkwell Deep', bonus: 9, need: { current: 4 },
-      text: 'Chart 4 Current territories' }
+      text: 'Claim 4 Current' }
   ];
 
   // suitCounts(atlas): how many tiles of each suit an atlas holds.

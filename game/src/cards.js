@@ -16,12 +16,12 @@
   // inkCost(value): strong cards are expensive ink — power now, or save for later tricks.
   function inkCost(value) { return Math.ceil(value / 3); }
 
-  // makeCard(suitId, value): one chart-card, values 1-9 in every suit.
+  // makeCard(suitId, value): one card, values 1-9 in every suit.
   function makeCard(suitId, value) {
     return { suit: suitId, value: value, cost: inkCost(value), id: suitId + '-' + value };
   }
 
-  // buildDeck(): the full 36-card chart deck, unshuffled.
+  // buildDeck(): the full 36-card deck, unshuffled.
   function buildDeck() {
     var deck = [];
     SUITS.forEach(function (s) {

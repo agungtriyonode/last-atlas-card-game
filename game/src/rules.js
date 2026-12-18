@@ -31,7 +31,7 @@
     return state;
   }
 
-  // dealChart(state): shuffle the 36-card deck, deal 8 each, the rest stays uncharted.
+  // dealChart(state): shuffle the 36-card deck, deal 8 each for this chart; the rest stays undealt.
   function dealChart(state) {
     var deck = Atlas.rng.shuffleInPlace(Atlas.cards.buildDeck(), state.rand);
     state.hands.you = Atlas.cards.sortHand(deck.slice(0, TRICKS_PER_CHART));
@@ -114,11 +114,11 @@
     state.phase = 'draft';
     state.message = winner === 'you'
       ? 'You win the trick — choose the territory.'
-      : 'Veyr wins the trick and charts new land.';
+      : 'Veyr wins the trick and claims new land.';
     return winner;
   }
 
-  // applyDraft(state, index): the winner charts the chosen tile; check discoveries and endings.
+  // applyDraft(state, index): the winner claims the chosen tile (one territory per trick won); check discoveries and endings.
   function applyDraft(state, index) {
     var who = state.draftFor;
     var tile = state.draft[index];
@@ -130,7 +130,7 @@
     state.callout = '';
     fresh.forEach(function (c) {
       state.discoveries[who].push(c.id);
-      state.callout = (who === 'you' ? 'DISCOVERY — ' : 'Veyr charts — ') + c.name + ' +' + c.bonus;
+      state.callout = (who === 'you' ? 'DISCOVERY — ' : 'Veyr claims — ') + c.name + ' +' + c.bonus;
     });
     if (checkEnd(state)) return tile;
     advance(state, who);

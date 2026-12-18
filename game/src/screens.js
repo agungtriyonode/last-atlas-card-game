@@ -18,12 +18,12 @@
       '<div class="title-rule">WIN THE TRICK. &nbsp;CHOOSE THE TERRITORY. &nbsp;BUILD THE ATLAS.</div>' +
       '<p class="title-story">One uncharted sea, two rival cartographers. Outplay <b>Veyr</b> trick by trick: ' +
       'every trick you win, you draft new land into your atlas. Complete named discoveries, ' +
-      'reach <b>' + Atlas.rules.TARGET_SCORE + ' atlas points</b> across three charts — or watch Veyr chart the world without you.</p>' +
+      'reach <b>' + Atlas.rules.TARGET_SCORE + ' atlas points</b> across three charts — or watch Veyr claim the world without you.</p>' +
       '<div class="legend">' + suitLegend() + '</div>' +
       '<div class="howto">' +
       '<span><b>1 · Follow suit</b> if you can. Highest card of the lead suit wins the trick.</span>' +
       '<span><b>2 · Ink</b> pays for power: a 9 costs 3 ink, a 2 costs 1. Winners regain ink.</span>' +
-      '<span><b>3 · Draft land</b> after every trick you win; suit combos unlock discoveries.</span>' +
+      '<span><b>3 · Claim land</b> — one territory per trick won; suit combos unlock discoveries.</span>' +
       '<span><b>4 · Favor</b> falls when you lose a trick by 4+. At zero, your charter is revoked.</span>' +
       '</div>' +
       '<button class="btn big-btn" data-action="begin">BEGIN THE TRIAL</button>' +
@@ -44,9 +44,9 @@
       '<h1 class="game-title end-title">' + (won ? 'VICTORY' : 'DEFEAT') + '</h1>' +
       '<p class="title-story">' + state.endReason + '</p>' +
       '<div class="end-scores">' +
-      '<div class="end-score you"><span>YOUR ATLAS</span><b>' + you + '</b><small>' + state.atlas.you.length + ' territories · ' + state.tricksWon.you + ' tricks</small></div>' +
+      '<div class="end-score you"><span>YOUR ATLAS</span><b>' + you + '</b><small>' + state.atlas.you.length + ' territories claimed · ' + state.tricksWon.you + ' tricks won</small></div>' +
       '<div class="end-margin">margin<br><b>' + margin + '</b></div>' +
-      '<div class="end-score veyr"><span>VEYR</span><b>' + veyr + '</b><small>' + state.atlas.veyr.length + ' territories · ' + state.tricksWon.veyr + ' tricks</small></div></div>' +
+      '<div class="end-score veyr"><span>VEYR</span><b>' + veyr + '</b><small>' + state.atlas.veyr.length + ' territories claimed · ' + state.tricksWon.veyr + ' tricks won</small></div></div>' +
       (found ? '<div class="end-discoveries">Named discoveries: ' + found + '</div>' : '') +
       '<button class="btn big-btn" data-action="again">' + (won ? 'PLAY AGAIN' : 'RETRY THE TRIAL') + '</button>' +
       '<div class="title-foot">Enter to play again</div></div>';

@@ -41,7 +41,7 @@
     return strongest;
   }
 
-  // chooseDraft(state): Veyr charts the tile that feeds his nearest discovery.
+  // chooseDraft(state): Veyr claims the tile that feeds his nearest discovery.
   function chooseDraft(state) {
     var counts = Atlas.combos.suitCounts(state.atlas.veyr);
     var best = 0, bestScore = -1;

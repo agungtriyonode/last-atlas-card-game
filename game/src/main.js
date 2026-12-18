@@ -78,7 +78,7 @@
     }
   }
 
-  // chooseDraft(index): chart the territory, then next trick, chart or ending.
+  // chooseDraft(index): claim the territory, then next trick, chart or ending.
   function chooseDraft(index) {
     if (state.phase !== 'draft' || !state.draft) return;
     var who = state.draftFor;
