@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Atlas — The Cartographer's Trial</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="brand">
+      <div class="game-name">THE LAST ATLAS</div>
+      <div class="brand-sub">WIN THE TRICK · CHOOSE THE TERRITORY · BUILD THE ATLAS</div>
+    </div>
+    <div id="chart-label">CHART 1 OF 3 · TRICK 1 OF 8</div>
+    <div class="header-btns">
+      <button class="btn small-btn" data-action="codex">Combo Codex (C)</button>
+    </div>
+  </header>
+  <div id="board">
+    <aside id="panel-you" aria-label="Your atlas"></aside>
+    <main id="center">
+      <div id="veyr-hand"></div>
+      <div id="table"></div>
+      <div id="your-hand"></div>
+    </main>
+    <aside id="panel-veyr" aria-label="Veyr's atlas"></aside>
+  </div>
+  <div id="codex-slot"></div>
+  <div id="screen-slot"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./src/rng.js"></script>
+<script src="./src/cards.js"></script>
+<script src="./src/territories.js"></script>
+<script src="./src/combos.js"></script>
+<script src="./src/rules.js"></script>
+<script src="./src/ai.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/anim.js"></script>
+<script src="./src/screens.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
