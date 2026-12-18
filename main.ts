@@ -1,3 +1,16 @@
+// THE LAST ATLAS — The Cartographer's Trial (entrypoint authored for this entry).
+//
+// Signature mechanic: winning a trick is only half the move — the winner then drafts one of
+// two named territories into their atlas, and suit combinations across those territories
+// unlock named discoveries from the Combo Codex. Three charts of eight tricks against Veyr,
+// ink-priced power, and a Favor meter that punishes losing a trick by a wide margin.
+//
+// This file is just the courier. The playable game lives under game/ as plain static files
+// (index.html plus ES modules in game/src/, no build step and no network). Running this
+// entrypoint copies game/ and screenshots/ into the output directory and writes
+// dossier.json there through the vendored make.fun library, so the judge receives exactly
+// the table, the codex, and the endings shown in the four screenshots.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -22,6 +35,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// What this entry hands in, named once so the run log below can state it plainly:
+// the atlas table itself, its four staged screenshots (cover, codex, victory,
+// defeat), and the dossier the judge reads.
+const ENTRY = {
+  title: "The Last Atlas — The Cartographer's Trial",
+  signature: 'win the trick, draft the territory, complete the discovery',
+  expectedScreenshots: 4,
+} as const;
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -42,6 +64,10 @@ try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
+  );
+  const shotCount = readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).length;
+  console.log(
+    `${ENTRY.title}: dossier written (${shotCount}/${ENTRY.expectedScreenshots} screenshots) — ${ENTRY.signature}.`,
   );
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
